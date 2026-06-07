@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News Classifier</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 450px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border-left: 5px solid #4f46e5;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .topics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .topic {
+            background: #e0f2fe;
+            padding: 6px;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 8px rgba(79,70,229,0.3);
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #ecfeff;
+            border-left: 5px solid #06b6d4;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📰 News Classifier</h2>
+    <div class="subtitle">Enter a headline to predict its news category</div>
+
+    <div class="info-box">
+        <strong>Allowed News Topics:</strong>
+        <div class="topics">
+            <div class="topic">Business</div>
+            <div class="topic">Entertainment</div>
+            <div class="topic">Health</div>
+            <div class="topic">Nation</div>
+            <div class="topic">Science</div>
+            <div class="topic">Sports</div>
+            <div class="topic">Technology</div>
+            <div class="topic">World</div>
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="headline"
+            placeholder="Write a news headline..."
+            required
+        >
+
+        <button type="submit">Predict Topic</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            Predicted Topic: {{ prediction }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
